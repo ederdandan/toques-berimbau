@@ -396,7 +396,7 @@ function toqueCard(id,t){
   const fav=favorites.has(id);
   return '<div class="toque-card'+(toque===id&&tab==='ouvir'?' selected':'')+'">'+
     '<button type="button" class="toque" data-toque="'+id+'" aria-pressed="'+(toque===id)+'">'+
-    '<strong>'+esc(t.name)+'</strong><span>'+esc(t.short)+' · '+t.bpm+' BPM sugerido</span>'+
+    '<strong>'+esc(t.name)+'</strong><span>'+esc(t.short)+' · '+'velocidade '+speedLabel(t.bpm).toLowerCase()+'</span>'+
     '<span class="mini" aria-hidden="true">'+miniSeq(t.pattern)+'</span></button>'+
     '<button type="button" class="fav" data-fav="'+id+'" aria-pressed="'+fav+'" aria-label="'+(fav?'Remover':'Favoritar')+' '+esc(t.name)+'">'+(fav?'★':'☆')+'</button></div>';
 }
