@@ -4,11 +4,11 @@ Simulador de toques de berimbau com sons reais, feito para ouvir, ver e praticar
 
 **Acesse:** https://ederdandan.github.io/toques-berimbau/
 
-**Versão atual:** 1.4.1 (visível na tela de Ajustes do app)
+**Versão atual:** 1.5.0 (visível na tela de Ajustes do app)
 
 ## O que tem
 
-- **13 toques**: Angola, São Bento Pequeno, São Bento Grande de Angola, São Bento Grande da Regional, Benguela, Banguela, Cavalaria, Santa Maria, Idalina, Amazonas, Iúna, Miudinho e Samango
+- **13 toques de capoeira**: Angola, São Bento Pequeno, São Bento Grande de Angola, São Bento Grande da Regional, Benguela, Banguela, Cavalaria, Santa Maria, Idalina, Amazonas, Iúna, Miudinho e Samango
 - **Loop contínuo sincronizado com o desenho**: cada quadradinho acende no instante em que a batida soa
 - **Sons reais embutidos** (tch, dom e dim), sem depender de internet depois de abrir
 - **Troca de toque sem parar o loop**, com velocidade sugerida para cada ritmo
