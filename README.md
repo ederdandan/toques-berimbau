@@ -4,7 +4,7 @@ Simulador de toques de berimbau com sons reais, feito para ouvir, ver e praticar
 
 **Acesse:** https://ederdandan.github.io/toques-berimbau/
 
-**Versão atual:** 1.4.0 (visível na tela de Ajustes do app)
+**Versão atual:** 1.4.1 (visível na tela de Ajustes do app)
 
 ## O que tem
 
@@ -16,7 +16,7 @@ Simulador de toques de berimbau com sons reais, feito para ouvir, ver e praticar
 - **Pads** para ouvir os três sons isolados
 - **Modo prática**: contagem inicial, acento no primeiro tempo, modo lento, repetir só um ciclo e mostrar o próximo passo
 - **Montar o meu**: paleta de sons, adicionar/remover passos, copiar um toque existente, limpar, salvar a sequência no aparelho e copiar em texto
-- Busca, favoritos, fonte ajustável de 85% a 130% (A−/A+ no topo e em Ajustes) e funcionamento como **PWA instalável e offline**
+- Busca, favoritos, fonte ajustável de 85% a 130% (A−/A+ em Ajustes) e funcionamento como **PWA instalável e offline**
 - **Navegação por telas** (Tocar, Toques, Montar e Prática) na barra inferior, sem player grudado nem rolagem estranha
 - **6 temas visuais**: Terra, Noite da Roda, Areia Clara, Verde Mata, Fogo e Mar (a escolha fica salva no aparelho)
 - **Tela de Ajustes**: versão do app, tema visual, tamanho da fonte, tom padrão, limpar favoritos/sequência salva, restaurar padrões e botão para buscar atualização limpando o cache
