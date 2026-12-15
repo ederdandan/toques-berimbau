@@ -1,0 +1,44 @@
+# Toques de Berimbau
+
+Simulador de toques de berimbau com sons reais, feito para ouvir, ver e praticar os ritmos da roda.
+
+**Acesse:** https://ederdandan.github.io/toques-berimbau/
+
+## O que tem
+
+- **13 toques**: Angola, São Bento Pequeno, São Bento Grande de Angola, São Bento Grande da Regional, Benguela, Banguela, Cavalaria, Santa Maria, Idalina, Amazonas, Iúna, Miudinho e Samango
+- **Loop contínuo sincronizado com o desenho**: cada quadradinho acende no instante em que a batida soa
+- **Sons reais embutidos** (tch, dom e dim), sem depender de internet depois de abrir
+- **Troca de toque sem parar o loop**, com velocidade sugerida para cada ritmo
+- **Ajuste de tom** de −6 a +6 semitons, simulando o instrumento mais grave ou mais agudo (mexe só no dom e no dim; tch e caxixi ficam naturais)
+- **Pads** para ouvir os três sons isolados
+- **Modo prática**: contagem inicial, acento no primeiro tempo, modo lento, repetir só um ciclo e mostrar o próximo passo
+- **Montar o meu**: paleta de sons, adicionar/remover passos, copiar um toque existente, limpar, salvar a sequência no aparelho e copiar em texto
+- Busca, favoritos, fonte maior (A+) e funcionamento como **PWA instalável e offline**
+
+## Notação
+
+| Símbolo | Som | Como sai |
+| --- | --- | --- |
+| + | tch | chiado, dobrão encostando de leve no arame |
+| ● | dom | grave solto, dobrão afastado |
+| ○ | dim | agudo preso, dobrão pressionado no arame |
+| – | pausa | silêncio |
+
+## Aviso importante
+
+As sequências estão na forma comum de aprendizado, algumas simplificadas (a Iúna, por exemplo, vai só com a frase inicial). Os toques têm variações conforme o mestre e a escola — quem toca berimbau deve validar cada sequência antes de usar como referência de ensino.
+
+## Créditos dos sons
+
+- Berimbau: [Paulo Gonçalves](https://freesound.org/people/Paulo_Gon%C3%A7alves/sounds/177004/), via Freesound — licença CC BY 4.0
+- Caxixi: [REVERBERA](https://freesound.org/people/REVERBERA/sounds/850982/), via Freesound — licença CC0
+
+## Como rodar localmente
+
+É um arquivo único, sem build e sem dependências. Basta abrir o `index.html` no navegador, ou servir a pasta:
+
+```bash
+python3 -m http.server 8000
+# depois abra http://localhost:8000
+```
