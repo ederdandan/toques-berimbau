@@ -4,7 +4,7 @@ Simulador de toques de berimbau com sons reais, feito para ouvir, ver e praticar
 
 **Acesse:** https://ederdandan.github.io/toques-berimbau/
 
-**Versão atual:** 1.2.0 (visível na tela de Ajustes do app)
+**Versão atual:** 1.3.0 (visível na tela de Ajustes do app)
 
 ## O que tem
 
@@ -29,6 +29,10 @@ Simulador de toques de berimbau com sons reais, feito para ouvir, ver e praticar
 | ● | dom | grave solto, dobrão afastado |
 | ○ | dim | agudo preso, dobrão pressionado no arame |
 | – | pausa | silêncio |
+
+## Estatísticas de uso
+
+O app usa [GoatCounter](https://toques-berimbau.goatcounter.com) para contagem anônima de visitas e uso dos recursos, sem cookies e sem dados pessoais. Além das visitas por tela (`/tocar`, `/toques`, `/montar`, `/pratica`, `/ajustes`), são registrados eventos como `play-toque-<toque>`, `selecionar-toque-<toque>`, `pad-tch/dom/dim`, `tema-<tema>`, `pratica-<ajuda>-ligado/desligado`, `montar-salvar` e `buscar-toque` (sem enviar o termo digitado).
 
 ## Aviso importante
 
