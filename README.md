@@ -4,7 +4,7 @@ Simulador de toques de berimbau com sons reais, feito para ouvir, ver e praticar
 
 **Acesse:** https://ederdandan.github.io/toques-berimbau/
 
-**Versão atual:** 1.6.0 (visível na tela de Ajustes do app)
+**Versão atual:** 1.6.1 (visível na tela de Ajustes do app)
 
 ## O que tem
 
