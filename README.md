@@ -15,6 +15,8 @@ Simulador de toques de berimbau com sons reais, feito para ouvir, ver e praticar
 - **Modo prática**: contagem inicial, acento no primeiro tempo, modo lento, repetir só um ciclo e mostrar o próximo passo
 - **Montar o meu**: paleta de sons, adicionar/remover passos, copiar um toque existente, limpar, salvar a sequência no aparelho e copiar em texto
 - Busca, favoritos, fonte maior (A+) e funcionamento como **PWA instalável e offline**
+- **Navegação por telas** (Tocar, Toques, Montar e Prática) na barra inferior, sem player grudado nem rolagem estranha
+- **6 temas visuais**: Terra, Noite da Roda, Areia Clara, Verde Mata, Fogo e Mar (a escolha fica salva no aparelho)
 
 ## Notação
 

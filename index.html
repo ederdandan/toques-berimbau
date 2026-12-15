@@ -9,17 +9,34 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Toques de Berimbau — simulador com som real</title>
 <style>
-  :root{
+  :root,html[data-theme="terra"]{
     --bg:#f6efe3; --card:#fffaf0; --text:#2b2118; --muted:#6f5b47;
-    --border:#e2d2b8; --amber:#b96f0e; --terra:#b84a2b; --teal:#11766d; --accent:#8a5a12;
+    --border:#e2d2b8; --amber:#b96f0e; --terra:#b84a2b; --teal:#11766d; --accent:#8a5a12; --on-accent:#ffffff;
   }
-  @media (prefers-color-scheme:dark){
-    :root{--bg:#171310;--card:#241d17;--text:#f3e9d8;--muted:#c2ae94;--border:#453627;--amber:#e2a63d;--terra:#e07a55;--teal:#43b8ab;--accent:#e2a63d}
+  html[data-theme="noite"]{
+    --bg:#14100d; --card:#241c15; --text:#f5ead6; --muted:#c9b294;
+    --border:#4a3826; --amber:#e8b34b; --terra:#e07a55; --teal:#4fc4b5; --accent:#e8b34b; --on-accent:#2a1d05;
+  }
+  html[data-theme="areia"]{
+    --bg:#fbf7ee; --card:#ffffff; --text:#33302a; --muted:#7a7264;
+    --border:#e8e0cf; --amber:#c98a1b; --terra:#c25e3a; --teal:#1b8a7d; --accent:#a8741a; --on-accent:#ffffff;
+  }
+  html[data-theme="mata"]{
+    --bg:#eef4ea; --card:#fbfdf8; --text:#1e2b1e; --muted:#5c705c;
+    --border:#cfdec6; --amber:#b97d0e; --terra:#b84a2b; --teal:#177a4c; --accent:#2e6b34; --on-accent:#ffffff;
+  }
+  html[data-theme="fogo"]{
+    --bg:#2a130d; --card:#3d1d12; --text:#ffe9d6; --muted:#e0b294;
+    --border:#6b3a22; --amber:#ffb03a; --terra:#ff7a4d; --teal:#ffd166; --accent:#e85d26; --on-accent:#ffffff;
+  }
+  html[data-theme="mar"]{
+    --bg:#e8f2f5; --card:#fbfdfe; --text:#17303a; --muted:#5d7a86;
+    --border:#c4dde6; --amber:#c98a1b; --terra:#c25e3a; --teal:#0f7d8c; --accent:#0f6d8c; --on-accent:#ffffff;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px}
   body.large{font-size:18px}
-  main{max-width:600px;margin:0 auto;padding:14px 12px 30px}
+  main{max-width:600px;margin:0 auto;padding:14px 12px 118px}
   button{font:inherit;color:inherit;cursor:pointer;min-height:48px}
   button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
   a{color:var(--accent)}
@@ -29,10 +46,10 @@
   h1{margin:4px 0 2px;font-size:24px;line-height:1.05}
   .sub{margin:0;color:var(--muted);font-size:14px;line-height:1.35}
   .font-btn{margin-left:auto;flex:0 0 auto;border:1px solid var(--border);border-radius:999px;padding:8px 14px;background:var(--card);font-weight:800}
-  .player{position:sticky;top:0;z-index:20;padding:12px;border:1px solid var(--border);border-radius:18px;background:var(--card);box-shadow:0 10px 24px rgba(60,40,10,.16)}
+  .player{padding:14px;border:1px solid var(--border);border-radius:18px;background:var(--card);box-shadow:0 10px 24px rgba(60,40,10,.16)}
   .player h2{margin:0;font-size:20px;line-height:1.15}
   .player .desc{margin:3px 0 0;color:var(--muted);font-size:14px;line-height:1.35}
-  .seq{display:flex;gap:7px;overflow-x:auto;padding:12px 2px 8px;scrollbar-width:thin}
+  .seq{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;padding:12px 2px 8px}
   .step{position:relative;flex:0 0 52px;min-height:64px;padding:7px 2px 5px;border:2px solid var(--border);border-radius:15px;background:var(--bg);text-align:center;transition:transform .03s linear,border-color .03s linear,background .03s linear}
   body.large .step{flex-basis:60px;min-height:72px}
   .step .sym{display:block;font-size:24px;line-height:1;font-weight:850}
@@ -42,8 +59,8 @@
   .step.next{border-style:dashed;border-color:currentColor}
   .step.active{transform:translateY(-4px) scale(1.08);border-color:currentColor;background:var(--card);box-shadow:0 0 0 2px currentColor}
   .play-row{display:grid;grid-template-columns:1fr;gap:6px;margin-top:4px}
-  .play{width:100%;border:0;border-radius:999px;padding:14px 22px;background:var(--accent);color:#fff;font-size:18px;font-weight:900}
-  @media (prefers-color-scheme:dark){.play{color:#241a08}}
+  .play{width:100%;border:0;border-radius:999px;padding:14px 22px;background:var(--accent);color:var(--on-accent);font-size:18px;font-weight:900}
+  
   .status{min-height:22px;margin:0;text-align:center;color:var(--muted);font-size:14px;font-weight:650}
   .control{margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
   .control label{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:800;margin-bottom:4px}
@@ -56,8 +73,8 @@
   .presets button[aria-pressed="true"]{border-color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber)}
   .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:14px 0;border:1px solid var(--border);border-radius:14px;background:var(--card)}
   .tab{border:0;border-radius:10px;padding:11px;background:transparent;font-weight:800}
-  .tab[aria-pressed="true"]{background:var(--accent);color:#fff}
-  @media (prefers-color-scheme:dark){.tab[aria-pressed="true"]{color:#241a08}}
+  .tab[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+  
   .pads{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
   .pad{border:2px solid var(--border);border-radius:17px;background:var(--card);padding:12px 4px;font-weight:900}
   .pad .sym{display:block;font-size:27px;line-height:1}
@@ -93,6 +110,16 @@
   .editor .step{width:auto}
   .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .actions button{border:1px solid var(--border);border-radius:999px;padding:9px 14px;background:var(--bg);font-weight:750;font-size:14px}
+  .themes{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+  .themes::-webkit-scrollbar{display:none}
+  .theme-chip{flex:0 0 auto;display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:999px;padding:8px 14px 8px 9px;background:var(--card);font-weight:750;font-size:14px}
+  .theme-chip .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--border)}
+  .theme-chip[aria-pressed="true"]{border-color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber)}
+  .view[hidden]{display:none}
+  .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--border);box-shadow:0 -8px 24px rgba(60,40,10,.14)}
+  .bottom-nav button{border:0;border-radius:14px;background:transparent;padding:7px 2px;font-weight:800;font-size:13px;color:var(--muted)}
+  .bottom-nav button .ico{display:block;font-size:21px;line-height:1.1}
+  .bottom-nav button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
   .note{margin:16px 2px 0;color:var(--muted);font-size:13px;line-height:1.5;text-align:center}
   @media (max-width:390px){
     h1{font-size:21px}.grid{grid-template-columns:1fr}.step{flex-basis:48px}
@@ -126,7 +153,7 @@ const TOQUES={
   miudinho:{name:'Miudinho',group:'Outros',bpm:104,short:'Jogo miúdo',desc:'Toque para jogo miúdo, bem próximo e rápido de pernas.',pattern:['dim','tch','tch','dim','tch','tch','dim','tch','tch','dim','dom']},
   samango:{name:'Samango',group:'Outros',bpm:84,short:'Toque tradicional',desc:'Toque tradicional citado entre os da Regional.',pattern:['dom','tch','dom','tch','dom','dim']}
 };
-let tab='ouvir', toque='angola', bpm=TOQUES.angola.bpm, pitch=0;
+let tab='ouvir', view='tocar', toque='angola', bpm=TOQUES.angola.bpm, pitch=0;
 let custom=['tch','tch','dom','dim','tch','tch','dim','dom'];
 let palette='dom', search='', largeText=false;
 let practice={countIn:false,accent:true,slow:false,oneCycle:false,next:true};
@@ -144,6 +171,18 @@ function storageSet(key,value){
   try{localStorage.setItem(key,JSON.stringify(value))}catch(e){}
 }
 let favorites=new Set(storageGet('berimbau-favoritos',[]));
+const THEMES=[
+  ['terra','Terra','#b96f0e'],['noite','Noite da Roda','#241c15'],['areia','Areia Clara','#e8dcc0'],
+  ['mata','Verde Mata','#2e6b34'],['fogo','Fogo','#e85d26'],['mar','Mar','#0f6d8c']
+];
+let theme=storageGet('berimbau-tema','terra');
+if(!THEMES.some(([id])=>id===theme))theme='terra';
+function applyTheme(id){
+  theme=id;
+  document.documentElement.dataset.theme=id;
+  storageSet('berimbau-tema',id);
+  document.querySelectorAll('[data-theme-btn]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.themeBtn===id));
+}
 const savedCustom=storageGet('berimbau-minha-sequencia',null);
 if(Array.isArray(savedCustom)&&savedCustom.length>=4)custom=savedCustom.slice(0,16);
 
@@ -286,13 +325,13 @@ function listHtml(){
   });
   return html;
 }
-function contentHtml(){
-  if(tab==='ouvir'){
-    return '<input class="search" id="search" type="search" placeholder="Buscar toque: Angola, Iúna, Cavalaria…" value="'+esc(search)+'" aria-label="Buscar toque">'+
-      '<div id="toqueList">'+listHtml()+'</div>';
-  }
+function listContentHtml(){
+  return '<input class="search" id="search" type="search" placeholder="Buscar toque: Angola, Iúna, Cavalaria…" value="'+esc(search)+'" aria-label="Buscar toque">'+
+    '<div id="toqueList">'+listHtml()+'</div>';
+}
+function editorContentHtml(){
   return '<section class="editor-card"><h3>Monte seu toque</h3>'+
-    '<p>Escolha um som na paleta e toque nos espaços para montar. O desenho do player, lá em cima, mostra a sequência tocando.</p>'+
+    '<p>Escolha um som na paleta e toque nos espaços para montar. Depois volte para a tela Tocar para ouvir no loop, ou aperte o play aqui mesmo pelo player.</p>'+
     '<div class="palette" role="group" aria-label="Paleta de sons">'+
     ['tch','dom','dim','rest'].map(k=>'<button type="button" class="'+k+'" data-palette="'+k+'" aria-pressed="'+(palette===k)+'">'+SOUNDS[k].sym+' '+SOUNDS[k].label+'</button>').join('')+
     '</div><div class="editor">'+custom.map((key,i)=>
@@ -308,7 +347,8 @@ function contentHtml(){
     '</div></section>';
 }
 function renderContent(){
-  document.getElementById('content').innerHTML=contentHtml();
+  document.getElementById('content-toques').innerHTML=listContentHtml();
+  document.getElementById('content-montar').innerHTML=editorContentHtml();
   bindContent();
 }
 function bindContent(){
@@ -351,9 +391,11 @@ function bindContent(){
 function bindToqueCards(){
   document.querySelectorAll('[data-toque]').forEach(b=>b.addEventListener('click',()=>{
     toque=b.dataset.toque;
+    tab='ouvir';view='tocar';
     bpm=TOQUES[toque].bpm;
     stepsScheduled=0;
-    renderPlayer();renderContent();
+    renderViews();renderPlayer();renderContent();
+    window.scrollTo({top:0,behavior:'auto'});
     setStatus(playing
       ?'Trocou para '+TOQUES[toque].name+' sem parar o loop · '+bpm+' BPM.'
       :TOQUES[toque].name+' selecionado · '+bpm+' BPM sugerido.');
@@ -416,12 +458,6 @@ function drawSteps(){
       el.classList.toggle('active',idx===current.step);
       el.classList.toggle('next',practice.next&&idx===(current.step+1)%items.length);
     });
-    const active=document.querySelector('#seq [data-step="'+current.step+'"]');
-    const seq=document.getElementById('seq');
-    if(active&&seq){
-      const target=active.offsetLeft-(seq.clientWidth-active.clientWidth)/2;
-      seq.scrollTo({left:Math.max(0,target),behavior:'auto'});
-    }
     if(current.count)setStatus('Contagem: '+current.count+'…');
   }
   if(practice.oneCycle&&cycleEndTime&&audioCtx.currentTime>=cycleEndTime){
@@ -473,6 +509,16 @@ async function togglePlay(){
   }
 }
 
+function padsHtml(){
+  return '<div class="pads" aria-label="Sons isolados">'+
+    '<button type="button" class="pad tch" data-pad="tch"><span class="sym">+</span><span class="lab">tch</span><small>chiado</small></button>'+
+    '<button type="button" class="pad dom" data-pad="dom"><span class="sym">●</span><span class="lab">dom</span><small>grave</small></button>'+
+    '<button type="button" class="pad dim" data-pad="dim"><span class="sym">○</span><span class="lab">dim</span><small>agudo</small></button></div>';
+}
+function renderViews(){
+  document.querySelectorAll('[data-view]').forEach(el=>{el.hidden=el.dataset.view!==view});
+  document.querySelectorAll('[data-view-btn]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.viewBtn===view));
+}
 function render(){
   app.innerHTML=
     '<div class="head"><svg class="logo" viewBox="0 0 64 96" role="img" aria-label="Desenho de um berimbau">'+
@@ -483,34 +529,41 @@ function render(){
     '<div><span class="kicker">SIMULADOR COM SOM REAL</span><h1>Toques de Berimbau</h1>'+
     '<p class="sub">13 toques em loop, sincronizados com o desenho. Sem internet.</p></div>'+
     '<button type="button" class="font-btn" id="fontBtn" aria-pressed="'+largeText+'">A+</button></div>'+
-    '<section class="player" id="player" aria-label="Player do toque"></section>'+
-    '<div class="tabs" role="group" aria-label="Modo do simulador">'+
-    '<button type="button" class="tab" data-tab="ouvir" aria-pressed="'+(tab==='ouvir')+'">Ouvir toques</button>'+
-    '<button type="button" class="tab" data-tab="montar" aria-pressed="'+(tab==='montar')+'">Montar o meu</button></div>'+
-    '<div class="pads" aria-label="Sons isolados">'+
-    '<button type="button" class="pad tch" data-pad="tch"><span class="sym">+</span><span class="lab">tch</span><small>chiado</small></button>'+
-    '<button type="button" class="pad dom" data-pad="dom"><span class="sym">●</span><span class="lab">dom</span><small>grave</small></button>'+
-    '<button type="button" class="pad dim" data-pad="dim"><span class="sym">○</span><span class="lab">dim</span><small>agudo</small></button></div>'+
-    '<section class="practice" id="practice" aria-label="Modo prática"></section>'+
-    '<div id="content"></div>'+
+    '<div class="themes" role="group" aria-label="Tema visual">'+
+    THEMES.map(([id,name,color])=>'<button type="button" class="theme-chip" data-theme-btn="'+id+'" aria-pressed="'+(theme===id)+'"><span class="dot" style="background:'+color+'"></span>'+name+'</button>').join('')+
+    '</div>'+
+    '<section class="view" data-view="tocar"><section class="player" id="player" aria-label="Player do toque"></section>'+padsHtml()+'</section>'+
+    '<section class="view" data-view="toques" hidden><div id="content-toques"></div></section>'+
+    '<section class="view" data-view="montar" hidden><div id="content-montar"></div></section>'+
+    '<section class="view" data-view="pratica" hidden><section class="practice" id="practice" aria-label="Modo prática"></section>'+padsHtml()+'</section>'+
     '<p class="note">Sequências na forma comum de aprendizado, algumas simplificadas: os toques têm variações conforme o mestre e a escola, e num aplicativo de verdade quem toca validaria cada um. '+
     'O ajuste de tom simula afinar o instrumento mais grave ou mais agudo, mexendo só no dom e no dim; o tch e o caxixi ficam naturais. '+
     'Créditos das gravações: berimbau por <a href="https://freesound.org/people/Paulo_Gon%C3%A7alves/sounds/177004/" target="_blank" rel="noopener">Paulo Gonçalves</a> (CC BY 4.0) '+
-    'e caxixi por <a href="https://freesound.org/people/REVERBERA/sounds/850982/" target="_blank" rel="noopener">REVERBERA</a> (CC0), via Freesound.</p>';
+    'e caxixi por <a href="https://freesound.org/people/REVERBERA/sounds/850982/" target="_blank" rel="noopener">REVERBERA</a> (CC0), via Freesound.</p>'+
+    '<nav class="bottom-nav" aria-label="Telas do simulador">'+
+    '<button type="button" data-view-btn="tocar" aria-pressed="true"><span class="ico">▶</span>Tocar</button>'+
+    '<button type="button" data-view-btn="toques" aria-pressed="false"><span class="ico">☰</span>Toques</button>'+
+    '<button type="button" data-view-btn="montar" aria-pressed="false"><span class="ico">✎</span>Montar</button>'+
+    '<button type="button" data-view-btn="pratica" aria-pressed="false"><span class="ico">◎</span>Prática</button>'+
+    '</nav>';
+  applyTheme(theme);
   renderPlayer();
   renderPractice();
   renderContent();
+  renderViews();
   document.getElementById('fontBtn').addEventListener('click',e=>{
     largeText=!largeText;
     document.body.classList.toggle('large',largeText);
     e.currentTarget.setAttribute('aria-pressed',largeText);
   });
-  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{
-    tab=b.dataset.tab;
-    document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.tab===tab));
+  document.querySelectorAll('[data-theme-btn]').forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.themeBtn)));
+  document.querySelectorAll('[data-view-btn]').forEach(b=>b.addEventListener('click',()=>{
+    view=b.dataset.viewBtn;
+    if(view==='montar')tab='montar';
+    if(view==='toques')tab='ouvir';
     stepsScheduled=0;
-    renderPlayer();renderContent();
-    setStatus(playing?'Loop continua tocando.':'Toque em Ouvir em loop para começar.');
+    renderViews();renderPlayer();renderContent();
+    window.scrollTo({top:0,behavior:'auto'});
   }));
   document.querySelectorAll('[data-pad]').forEach(b=>b.addEventListener('click',()=>playSound(b.dataset.pad)));
 }
