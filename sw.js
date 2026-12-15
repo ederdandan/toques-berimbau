@@ -1,4 +1,4 @@
-const CACHE = 'toques-berimbau-v21';
+const CACHE = 'toques-berimbau-v22';
 const ASSETS = ['./', 'index.html', 'manifest.json', 'icon.svg'];
 
 self.addEventListener('install', event => {
